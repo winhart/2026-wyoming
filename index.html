@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e9e6dd">
+<title>Wyoming Wedding Trip</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: oklch(0.92 0.012 85);
+    font-family: 'Libre Franklin', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: oklch(0.28 0.012 60);
+  }
+  a { -webkit-tap-highlight-color: transparent; }
+  .shell {
+    max-width: 480px;
+    margin: 0 auto;
+    background: oklch(0.995 0.004 90);
+    min-height: 100vh;
+    box-shadow: 0 0 40px rgba(40, 30, 20, 0.08);
+    overflow: hidden;
+  }
+  /* Header */
+  .hd { padding: 26px 20px 0; }
+  .hd-kicker {
+    font: 700 11px 'Libre Franklin';
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: oklch(0.55 0.04 245);
+  }
+  .hd-title {
+    margin: 8px 0 0;
+    font: 700 32px/1.04 'Zilla Slab';
+    color: oklch(0.26 0.02 60);
+    letter-spacing: -0.01em;
+  }
+  .travelers {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: 600 12.5px 'Libre Franklin';
+    color: oklch(0.3 0.012 60);
+    background: oklch(0.95 0.008 80);
+    border: 1px solid oklch(0.88 0.01 75);
+    padding: 5px 11px;
+    border-radius: 20px;
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .pill-pending {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font: 600 12.5px 'Libre Franklin';
+    color: oklch(0.52 0.012 60);
+    background: transparent;
+    border: 1.5px dashed oklch(0.78 0.07 65);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .pill-pending .tag {
+    font: 700 8.5px ui-monospace, monospace;
+    letter-spacing: 0.08em;
+    color: oklch(0.62 0.13 65);
+  }
+  .ridge { display: block; width: 100%; height: 30px; margin-top: 16px; }
+  /* Tab bar */
+  .tabbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    background: oklch(0.995 0.004 90 / 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid oklch(0.9 0.008 75);
+  }
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 13px 0 11px;
+    font: 600 13px 'Libre Franklin';
+    color: oklch(0.55 0.012 60);
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    background: none;
+    appearance: none;
+    font-family: 'Libre Franklin', sans-serif;
+  }
+  .tab.active {
+    font-weight: 700;
+    color: oklch(0.44 0.035 245);
+    border-bottom-color: oklch(0.44 0.035 245);
+    cursor: default;
+  }
+  /* Generic */
+  .zone {
+    font: 700 9px ui-monospace, monospace;
+    border: 1px solid oklch(0.8 0.01 70);
+    border-radius: 3px;
+    padding: 1px 4px;
+    color: oklch(0.45 0.012 60);
+  }
+  .tz-note {
+    font: 500 11.5px 'Libre Franklin';
+    color: oklch(0.55 0.012 60);
+    line-height: 1.5;
+  }
+  .section-label {
+    font: 700 10.5px 'Libre Franklin';
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: oklch(0.58 0.012 60);
+  }
+  .card {
+    background: oklch(0.99 0.004 90);
+    border: 1px solid oklch(0.9 0.008 75);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  /* Bookings */
+  .bookings { margin: 18px 16px 24px; }
+  .flight-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .flight-label {
+    font: 700 9.5px ui-monospace, monospace;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background: oklch(0.44 0.035 245);
+    padding: 3px 7px;
+    border-radius: 5px;
+  }
+  .flight-meta { font: 600 12px 'Libre Franklin'; color: oklch(0.5 0.012 60); }
+  .flight-row { display: flex; align-items: center; gap: 8px; }
+  .flight-col { flex: 1; min-width: 0; }
+  .flight-code { font: 700 22px 'Zilla Slab'; color: oklch(0.28 0.02 60); line-height: 1; }
+  .flight-city { font: 500 11px 'Libre Franklin'; color: oklch(0.55 0.012 60); margin-top: 2px; }
+  .flight-time { font: 600 13px 'Libre Franklin'; color: oklch(0.3 0.012 60); margin-top: 6px; }
+  .flight-time .zone {
+    border-color: oklch(0.82 0.01 70);
+  }
+  .flight-arrow { font: 400 18px 'Libre Franklin'; color: oklch(0.62 0.04 245); }
+  .flight-note {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px dashed oklch(0.88 0.01 75);
+    font: 500 11.5px 'Libre Franklin';
+    color: oklch(0.55 0.012 60);
+  }
+  .car-name { font: 600 14.5px 'Libre Franklin'; color: oklch(0.28 0.012 60); }
+  .car-sub { font: 500 12.5px 'Libre Franklin'; color: oklch(0.5 0.012 60); margin-top: 3px; }
+  .stay-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .stay-name { font: 600 14.5px 'Libre Franklin'; color: oklch(0.28 0.012 60); line-height: 1.25; }
+  .stay-tag {
+    font: 600 10.5px 'Libre Franklin';
+    letter-spacing: 0.03em;
+    color: oklch(0.55 0.012 60);
+    white-space: nowrap;
+  }
+  .stay-addr { font: 500 12px 'Libre Franklin'; color: oklch(0.52 0.012 60); margin-top: 4px; }
+  .stay-times { display: flex; gap: 20px; margin-top: 10px; }
+  .stay-times .lbl {
+    font: 700 8.5px 'Libre Franklin';
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: oklch(0.62 0.01 60);
+  }
+  .stay-times .val { font: 600 13px 'Libre Franklin'; color: oklch(0.3 0.012 60); margin-top: 1px; }
+  .stay-itin { margin-top: 9px; font: 500 11px ui-monospace, monospace; color: oklch(0.58 0.012 60); }
+  .wedding-card {
+    background: oklch(0.97 0.03 32);
+    border: 1px solid oklch(0.85 0.06 32);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .wedding-couple { font: 700 16px 'Zilla Slab'; color: oklch(0.46 0.1 32); }
+  .wedding-addr { font: 500 12.5px 'Libre Franklin'; color: oklch(0.45 0.02 40); margin-top: 4px; }
+  .wedding-when { font: 600 13px 'Libre Franklin'; color: oklch(0.36 0.05 32); margin-top: 7px; }
+  .drives { background: oklch(0.99 0.004 90); border: 1px solid oklch(0.9 0.008 75); border-radius: 12px; padding: 4px 14px; }
+  .drive-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid oklch(0.94 0.005 75);
+  }
+  .drive-row:last-child { border-bottom: none; }
+  .drive-leg { font: 500 12.5px 'Libre Franklin'; color: oklch(0.34 0.012 60); }
+  .drive-dur { font: 600 12px 'Libre Franklin'; color: oklch(0.5 0.012 60); white-space: nowrap; }
+  /* Itinerary */
+  .daychips {
+    position: sticky;
+    top: 44px;
+    z-index: 10;
+    display: flex;
+    gap: 6px;
+    padding: 8px 14px;
+    background: oklch(0.995 0.004 90 / 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid oklch(0.9 0.008 75);
+  }
+  .daychip {
+    flex: 1;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+    padding: 6px 2px;
+    border-radius: 9px;
+    background: oklch(0.96 0.006 80);
+  }
+  .daychip .dshort {
+    font: 700 10px 'Libre Franklin';
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: oklch(0.5 0.012 60);
+  }
+  .daychip .dnum { font: 700 18px 'Zilla Slab'; line-height: 1; }
+  .it-tznote { margin: 14px 20px 4px; }
+  .day { margin: 14px 16px 28px; scroll-margin-top: 96px; }
+  .day-head {
+    background: var(--tint);
+    border: 1px solid var(--soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .day-head-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .day-dow { font: 700 21px 'Zilla Slab'; color: var(--accent); line-height: 1; }
+  .day-date { font: 600 12.5px 'Libre Franklin'; color: oklch(0.5 0.012 60); white-space: nowrap; }
+  .day-theme { font: 500 13px 'Libre Franklin'; color: oklch(0.42 0.012 60); margin-top: 5px; }
+  .it-item {
+    display: grid;
+    grid-template-columns: 90px 18px 1fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .it-time { text-align: right; padding-top: 2px; white-space: nowrap; }
+  .it-time .t { font: 600 12px 'Libre Franklin'; color: var(--accent); line-height: 1.15; }
+  .it-time .z {
+    display: inline-block;
+    margin-left: 4px;
+    font: 700 9px ui-monospace, monospace;
+    letter-spacing: 0.04em;
+    color: oklch(0.5 0.012 60);
+    border: 1px solid oklch(0.84 0.01 70);
+    border-radius: 4px;
+    padding: 1px 4px;
+    vertical-align: middle;
+  }
+  .it-rail { position: relative; }
+  .it-rail .line { position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--soft); }
+  .it-rail .node {
+    position: absolute;
+    left: 3px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2.5px solid oklch(0.995 0.004 90);
+    box-shadow: 0 0 0 1px var(--soft);
+  }
+  .it-body { padding-bottom: 16px; min-width: 0; }
+  .it-title { font: 600 14.5px 'Libre Franklin'; color: oklch(0.28 0.012 60); line-height: 1.3; }
+  .it-note { font: 400 12.5px 'Libre Franklin'; color: oklch(0.5 0.012 60); line-height: 1.45; margin-top: 3px; }
+  .it-main {
+    display: inline-block;
+    margin-top: 7px;
+    font: 700 9.5px 'Libre Franklin';
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--accent);
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+  .tbd {
+    border: 1.5px dashed oklch(0.78 0.11 68);
+    background: oklch(0.965 0.045 75);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .tbd-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .tbd-badge {
+    font: 700 9.5px ui-monospace, monospace;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: oklch(0.66 0.13 65);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .tbd-title { font: 600 14px 'Libre Franklin'; color: oklch(0.34 0.04 60); }
+  .tbd-note { font: 500 12px 'Libre Franklin'; color: oklch(0.52 0.08 60); margin-top: 5px; }
+  .overnight { display: flex; align-items: center; gap: 8px; margin: 2px 0 0 116px; }
+  .overnight .lbl {
+    font: 700 9.5px 'Libre Franklin';
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .overnight .val { font: 500 12.5px 'Libre Franklin'; color: oklch(0.5 0.012 60); }
+  .stillbook { margin: 4px 16px 32px; }
+  .stillbook-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .stillbook-title {
+    font: 700 13px 'Libre Franklin';
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: oklch(0.6 0.13 65);
+  }
+  .stillbook-count { font: 600 12px 'Libre Franklin'; color: oklch(0.55 0.012 60); }
+  .stillbook-box {
+    background: oklch(0.965 0.045 75);
+    border: 1.5px dashed oklch(0.8 0.1 68);
+    border-radius: 12px;
+    padding: 2px 14px;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 0;
+    border-bottom: 1px solid oklch(0.91 0.04 72);
+    cursor: pointer;
+  }
+  .check-row:last-child { border-bottom: none; }
+  .check-box {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: #fff;
+    border: 2px solid oklch(0.78 0.1 68);
+  }
+  .check-box.done {
+    background: oklch(0.62 0.13 65);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font: 700 13px 'Libre Franklin';
+  }
+  .check-text { flex: 1; min-width: 0; font: 600 13.5px 'Libre Franklin'; color: oklch(0.32 0.02 60); }
+  .check-text.done { font-weight: 500; color: oklch(0.6 0.02 60); text-decoration: line-through; }
+  .check-day {
+    flex: none;
+    font: 700 10px 'Libre Franklin';
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: oklch(0.6 0.06 60);
+  }
+  /* Expenses */
+  .exp-toggle-wrap {
+    position: sticky;
+    top: 44px;
+    z-index: 10;
+    padding: 10px 16px;
+    background: oklch(0.995 0.004 90 / 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid oklch(0.9 0.008 75);
+  }
+  .seg {
+    display: flex;
+    background: oklch(0.95 0.008 80);
+    border: 1px solid oklch(0.89 0.01 75);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .seg-opt {
+    flex: 1;
+    text-align: center;
+    padding: 9px 0;
+    border-radius: 9px;
+    color: oklch(0.45 0.012 60);
+    font: 600 13.5px 'Libre Franklin';
+    cursor: pointer;
+    background: none;
+    appearance: none;
+    font-family: 'Libre Franklin', sans-serif;
+  }
+  .seg-opt.active {
+    background: oklch(0.44 0.035 245);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(40, 40, 60, 0.18);
+    cursor: default;
+  }
+  .grand {
+    margin: 18px 16px 14px;
+    background: oklch(0.97 0.014 245);
+    border: 1px solid oklch(0.88 0.03 245);
+    border-radius: 16px;
+    padding: 18px 18px 16px;
+  }
+  .grand-label {
+    font: 700 11px 'Libre Franklin';
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: oklch(0.5 0.05 245);
+  }
+  .grand-pp {
+    font: 700 52px 'Zilla Slab';
+    color: oklch(0.26 0.03 245);
+    line-height: 1;
+    margin-top: 6px;
+    letter-spacing: -0.01em;
+  }
+  .grand-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid oklch(0.9 0.02 245);
+  }
+  .grand-foot .lbl { font: 600 12.5px 'Libre Franklin'; color: oklch(0.5 0.012 60); }
+  .grand-foot .val { font: 700 18px 'Zilla Slab'; color: oklch(0.34 0.02 245); }
+  .savings {
+    margin: 0 16px 18px;
+    background: oklch(0.96 0.045 150);
+    border: 1px solid oklch(0.82 0.08 150);
+    border-radius: 14px;
+    padding: 13px 15px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .savings .icon {
+    flex: none;
+    font: 700 17px 'Zilla Slab';
+    color: #fff;
+    background: oklch(0.55 0.11 150);
+    border-radius: 9px;
+    padding: 6px 9px;
+    line-height: 1;
+  }
+  .savings .head { font: 700 14px 'Libre Franklin'; color: oklch(0.4 0.1 150); }
+  .savings .sub { font: 500 12px 'Libre Franklin'; color: oklch(0.42 0.05 150); line-height: 1.45; margin-top: 3px; }
+  .exp-sec { margin: 0 16px 22px; }
+  .exp-sec-head {
+    background: var(--tint);
+    border: 1px solid var(--soft);
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .exp-sec-title { font: 700 16px 'Zilla Slab'; color: var(--accent); }
+  .exp-sec-tag {
+    font: 700 9.5px 'Libre Franklin';
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: oklch(0.52 0.012 60);
+  }
+  .li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 2px;
+    border-bottom: 1px solid oklch(0.93 0.006 75);
+  }
+  .li-main { min-width: 0; }
+  .li-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .li-name { font: 600 14px 'Libre Franklin'; color: oklch(0.3 0.012 60); }
+  .badge-est {
+    font: 700 9px ui-monospace, monospace;
+    color: oklch(0.5 0.12 60);
+    background: oklch(0.95 0.06 75);
+    border: 1px solid oklch(0.82 0.1 68);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+  .badge-pending {
+    font: 700 9px ui-monospace, monospace;
+    color: oklch(0.45 0.06 245);
+    background: oklch(0.95 0.025 245);
+    border: 1px solid oklch(0.85 0.04 245);
+    border-radius: 4px;
+    padding: 1px 5px;
+  }
+  .li-sub { font: 500 11.5px 'Libre Franklin'; color: oklch(0.55 0.012 60); margin-top: 2px; }
+  .li-amt-wrap { text-align: right; white-space: nowrap; }
+  .li-amt { font: 600 15px 'Zilla Slab'; color: oklch(0.28 0.012 60); }
+  .li-per { font: 500 11px 'Libre Franklin'; color: oklch(0.58 0.012 60); margin-top: 1px; }
+  .exp-pp {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 12px 2px 0;
+  }
+  .exp-pp .lbl {
+    font: 700 10.5px 'Libre Franklin';
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: oklch(0.55 0.012 60);
+  }
+  .exp-pp .val { font: 700 22px 'Zilla Slab'; color: var(--accent); }
+  .exp-foot-note {
+    font: 400 11.5px 'Libre Franklin';
+    color: oklch(0.58 0.012 60);
+    font-style: italic;
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+  .exp-subtotal {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 2px 0;
+  }
+  .exp-subtotal .lbl { font: 500 12.5px 'Libre Franklin'; color: oklch(0.5 0.012 60); }
+  .exp-subtotal .val { font: 600 13.5px 'Zilla Slab'; color: oklch(0.34 0.012 60); white-space: nowrap; }
+  .exp-pp-bordered {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 2px 0;
+    margin-top: 6px;
+    border-top: 1px solid var(--soft);
+  }
+  .exp-pp-bordered .lbl {
+    font: 700 10.5px 'Libre Franklin';
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: oklch(0.55 0.012 60);
+    padding-top: 12px;
+  }
+  .exp-pp-bordered .val { font: 700 22px 'Zilla Slab'; color: var(--accent); padding-top: 8px; }
+  .exp-legend { padding: 4px 20px 8px; text-align: center; }
+  .exp-legend .txt { font: 500 11px 'Libre Franklin'; color: oklch(0.62 0.01 60); line-height: 1.5; }
+  /* Footer */
+  .footer {
+    padding: 18px 20px 40px;
+    text-align: center;
+    border-top: 1px solid oklch(0.93 0.006 75);
+    margin-top: 8px;
+  }
+  .footer .line1 { font: 600 11.5px 'Libre Franklin'; color: oklch(0.5 0.012 60); }
+  .footer .line2 { font: 500 11px 'Libre Franklin'; color: oklch(0.65 0.01 60); margin-top: 5px; }
+</style>
+</head>
+<body>
+<div class="shell" id="app"></div>
+
+<script>
+"use strict";
+
+/* ----------------------------------------------------------------------
+   Configuration (mirrors the original design-component props)
+   ---------------------------------------------------------------------- */
+const CONFIG = {
+  palette: "mountain",   // "mountain" | "desert" | "dusk"
+  startTab: "itinerary", // "bookings" | "itinerary" | "expenses"
+  defaultPeople: "2",    // "2" | "3"
+};
+
+/* ----------------------------------------------------------------------
+   Theme helpers
+   ---------------------------------------------------------------------- */
+const dayPalettes = {
+  mountain: [150, 40, 78, 245],
+  desert:   [28, 62, 135, 255],
+  dusk:     [305, 22, 250, 178],
+};
+const secPalettes = {
+  mountain: [245, 150, 78],
+  desert:   [255, 28, 62],
+  dusk:     [250, 305, 22],
+};
+const mk = (h) => ({
+  strong: "oklch(0.53 0.10 " + h + ")",
+  tint:   "oklch(0.975 0.018 " + h + ")",
+  soft:   "oklch(0.88 0.06 " + h + ")",
+});
+
+/* ----------------------------------------------------------------------
+   Trip data (hardcoded)
+   ---------------------------------------------------------------------- */
+const flights = [
+  { label: "OUTBOUND", no: "Flight 1401", date: "Thu Jul 30", from: "BNA", fromCity: "Nashville", dep: "12:17 PM", depZone: "CT", to: "DEN", toCity: "Denver", arr: "2:23 PM", arrZone: "MT", note: "Boarding ends 11:57 AM" },
+  { label: "RETURN", no: "Flight 1402", date: "Sun Aug 2", from: "DEN", fromCity: "Denver", dep: "7:56 AM", depZone: "MT", to: "BNA", toCity: "Nashville", arr: "11:32 AM", arrZone: "CT", note: "Boarding ends 7:36 AM" },
+];
+const stays = [
+  { tag: "Thu Jul 30", name: "Saddle & Surrey Motel", addr: "1341 S St Vrain Ave, Estes Park CO", ci: "3:00 PM", co: "11:00 AM", itin: "72076071916754" },
+  { tag: "Fri Jul 31", name: "Microtel Inn & Suites by Wyndham", addr: "1400 W Lincolnway, Cheyenne WY", ci: "3:00 PM", co: "11:00 AM", itin: "72076070878122" },
+  { tag: "Sat Aug 1", name: "Vib Hotel by Best Western — Denver RiNo", addr: "3560 Brighton Blvd, Denver CO", ci: "4:00 PM", co: "12:00 PM", itin: "72076072328792" },
+];
+const wedding = { couple: "Jake & Sara's wedding", addr: "4182 Antelope Meadows, Burns WY", when: "Fri Jul 31 · 4:00 PM" };
+const drives = [
+  { leg: "Denver airport → Estes Park", dur: "~1h45" },
+  { leg: "Estes Park → Cheyenne", dur: "1h40" },
+  { leg: "Cheyenne → Burns", dur: "30–40 min" },
+  { leg: "Burns → Denver", dur: "~2h" },
+  { leg: "Denver → airport", dur: "~30 min" },
+];
+
+const it = (time, title, o) => {
+  o = o || {};
+  return {
+    time, title,
+    zone: o.zone || "", hasZone: !!o.zone,
+    note: o.note || "", hasNote: !!o.note,
+    tbd: !!o.tbd,
+    highlight: !!o.hl,
+  };
+};
+
+const pal = CONFIG.palette in dayPalettes ? CONFIG.palette : "mountain";
+const dh = dayPalettes[pal];
+const sh = secPalettes[pal];
+const [T, F, S, U] = dh.map(mk);
+
+const days = [
+  Object.assign({
+    id: "thu", short: "Thu", dnum: "30", dow: "Thursday", date: "July 30",
+    theme: "Travel & Estes Park",
+    overnight: "Saddle & Surrey Motel, Estes Park", hasOvernight: true,
+    items: [
+      it("12:17 PM", "Depart Nashville (BNA)", { zone: "CT", note: "Flight 1401 · be at the gate by 11:30" }),
+      it("2:23 PM", "Land Denver (DEN)", { zone: "MT" }),
+      it("2:30–3:15", "Collect Alamo midsize SUV", { note: "Skip-the-counter" }),
+      it("3:15–5:15", "Drive to Estes Park", { note: "~1h45 from the airport" }),
+      it("5:15 PM", "Check in — Saddle & Surrey"),
+      it("6:00 PM", "Dinner in downtown Estes Park", { tbd: true, note: "Pick a restaurant on Elkhorn Ave" }),
+      it("7:30 PM", "Sunset drive — Trail Ridge Road", { note: "No reservation needed after 6 PM · sunset ~8:20 PM" }),
+    ],
+  }, T),
+  Object.assign({
+    id: "fri", short: "Fri", dnum: "31", dow: "Friday", date: "July 31",
+    theme: "Rocky Mountain morning, then the wedding",
+    overnight: "Microtel, Cheyenne", hasOvernight: true,
+    items: [
+      it("7:00 AM", "Wake & coffee"),
+      it("7:30 AM", "Drive to Lily Lake", { note: "~15 min on Hwy 7 · no reservation before 9 AM · easy flat loop, ~40 min on site" }),
+      it("9:15 AM", "Back at the hotel", { note: "Shower, hair, makeup — fully ready — and pack" }),
+      it("11:00 AM", "Checkout"),
+      it("11:00–12:45", "Drive to Cheyenne", { note: "Arrive wedding-ready" }),
+      it("12:45–2:00", "Lunch & relax in Cheyenne", { note: "Call Microtel ahead for early check-in · drop bags, touch up" }),
+      it("2:55 PM", "Leave Cheyenne", { note: "Hard departure to keep the buffer" }),
+      it("3:30 PM", "Arrive Burns", { note: "4182 Antelope Meadows" }),
+      it("4:00 PM", "Wedding & reception", { hl: true, note: "Drive back to Microtel after" }),
+    ],
+  }, F),
+  Object.assign({
+    id: "sat", short: "Sat", dnum: "1", dow: "Saturday", date: "August 1",
+    theme: "Brunch, then Denver",
+    overnight: "Vib Hotel, Denver RiNo", hasOvernight: true,
+    items: [
+      it("8:30 AM", "Wake"),
+      it("9:00 AM", "Coffee & light breakfast in Cheyenne", { tbd: true, note: "Pick a spot" }),
+      it("10:30 AM", "Drive to Burns"),
+      it("11:00 AM", "Brunch at Jake & Sara's", { tbd: true, note: "Confirm the time" }),
+      it("12:30 PM", "Depart Burns for Denver"),
+      it("2:30 PM", "Arrive Denver RiNo", { note: "Drop bags (Vib opens at 4 PM) · explore RiNo on foot, or drive to Union Station & LoDo" }),
+      it("4:00 PM", "Check in — the Vib", { note: "Freshen up" }),
+      it("7:00 PM", "Dinner", { tbd: true, note: "Pick a restaurant" }),
+      it("Evening", "Vib rooftop bar or RiNo nightlife", { note: "Fuel the rental before bed" }),
+    ],
+  }, S),
+  Object.assign({
+    id: "sun", short: "Sun", dnum: "2", dow: "Sunday", date: "August 2",
+    theme: "Departure",
+    overnight: "", hasOvernight: false,
+    items: [
+      it("4:45 AM", "Wake"),
+      it("5:30 AM", "Depart the Vib", { note: "Car already fueled" }),
+      it("6:00 AM", "Arrive DEN — return Alamo SUV", { note: "Allow 20–30 min for return & shuttle" }),
+      it("6:35 AM", "Through security"),
+      it("7:36 AM", "Boarding ends"),
+      it("7:56 AM", "Depart Denver — flight 1402", { zone: "MT" }),
+      it("11:32 AM", "Land Nashville (BNA) — home", { zone: "CT" }),
+    ],
+  }, U),
+];
+
+const openBase = [
+  { id: "o1", text: "Thursday dinner in Estes Park", day: "Thu" },
+  { id: "o2", text: "Saturday Cheyenne coffee & breakfast", day: "Sat" },
+  { id: "o3", text: "Saturday brunch time at Jake & Sara's", day: "Sat" },
+  { id: "o4", text: "Saturday Denver dinner", day: "Sat" },
+];
+
+const li = (name, amount, o) => {
+  o = o || {};
+  return {
+    name, amount,
+    sub: o.sub || "", hasSub: !!o.sub,
+    per: o.per || "", hasPer: !!o.per,
+    est: !!o.est, pending: !!o.pending,
+  };
+};
+const flightItems = [
+  li("Round-trip airfare", "$385.96", { sub: "Each pays their own", per: "/ person" }),
+];
+const carItems = [
+  li("Rental car — Alamo SUV", "$315.00", { sub: "Booking pending · ~Jul 15", pending: true }),
+  li("Hotel · Saddle & Surrey", "$197.19", { sub: "Jul 30 · Estes Park" }),
+  li("Hotel · Microtel", "$164.31", { sub: "Jul 31 · Cheyenne" }),
+  li("Hotel · Vib", "$221.30", { sub: "Aug 1 · Denver RiNo" }),
+];
+const foodItems = [
+  li("Food & dining", "$175.00", { sub: "Each pays their own", per: "/ person", est: true }),
+  li("Gas", "$65.00", { sub: "Shared", est: true }),
+  li("RMNP park entrance", "$30.00", { sub: "Shared", est: true }),
+];
+const secThemes = sh.map(mk);
+
+/* ----------------------------------------------------------------------
+   State
+   ---------------------------------------------------------------------- */
+const state = {
+  tab: CONFIG.startTab,
+  mode: CONFIG.defaultPeople === "3" ? 3 : 2,
+  checked: {},
+};
+try {
+  const raw = localStorage.getItem("wywt-checked");
+  if (raw) state.checked = JSON.parse(raw);
+} catch (e) {}
+
+/* ----------------------------------------------------------------------
+   Small HTML helpers
+   ---------------------------------------------------------------------- */
+const esc = (s) => String(s)
+  .replace(/&/g, "&amp;")
+  .replace(/</g, "&lt;")
+  .replace(/>/g, "&gt;")
+  .replace(/"/g, "&quot;");
+
+/* ----------------------------------------------------------------------
+   Renderers
+   ---------------------------------------------------------------------- */
+function renderTabbar() {
+  const tabs = ["bookings", "itinerary", "expenses"];
+  const label = { bookings: "Bookings", itinerary: "Itinerary", expenses: "Expenses" };
+  return '<div class="tabbar">' + tabs.map(t =>
+    '<button class="tab' + (state.tab === t ? ' active' : '') + '" data-tab="' + t + '">' + label[t] + '</button>'
+  ).join("") + '</div>';
+}
+
+const zoneNote = '<div class="tz-note">Times in Mountain Time (MT) unless marked <span class="zone">CT</span></div>';
+
+function renderBookings() {
+  const flightCards = flights.map(f => `
+    <div class="card" style="margin-bottom: 10px;">
+      <div class="flight-head">
+        <span class="flight-label">${esc(f.label)}</span>
+        <span class="flight-meta">${esc(f.no)} &middot; ${esc(f.date)}</span>
+      </div>
+      <div class="flight-row">
+        <div class="flight-col">
+          <div class="flight-code">${esc(f.from)}</div>
+          <div class="flight-city">${esc(f.fromCity)}</div>
+          <div class="flight-time">${esc(f.dep)} <span class="zone">${esc(f.depZone)}</span></div>
+        </div>
+        <div class="flight-arrow">&rarr;</div>
+        <div class="flight-col" style="text-align: right;">
+          <div class="flight-code">${esc(f.to)}</div>
+          <div class="flight-city">${esc(f.toCity)}</div>
+          <div class="flight-time">${esc(f.arr)} <span class="zone">${esc(f.arrZone)}</span></div>
+        </div>
+      </div>
+      <div class="flight-note">${esc(f.note)}</div>
+    </div>`).join("");
+
+  const stayCards = stays.map(s => `
+    <div class="card" style="margin-bottom: 10px;">
+      <div class="stay-head">
+        <div class="stay-name">${esc(s.name)}</div>
+        <span class="stay-tag">${esc(s.tag)}</span>
+      </div>
+      <div class="stay-addr">${esc(s.addr)}</div>
+      <div class="stay-times">
+        <div>
+          <div class="lbl">Check-in</div>
+          <div class="val">${esc(s.ci)}</div>
+        </div>
+        <div>
+          <div class="lbl">Checkout</div>
+          <div class="val">${esc(s.co)}</div>
+        </div>
+      </div>
+      <div class="stay-itin">Itinerary ${esc(s.itin)}</div>
+    </div>`).join("");
+
+  const driveRows = drives.map(d => `
+    <div class="drive-row">
+      <span class="drive-leg">${esc(d.leg)}</span>
+      <span class="drive-dur">${esc(d.dur)}</span>
+    </div>`).join("");
+
+  return `
+    <div class="bookings">
+      <div style="margin-bottom: 12px;">${zoneNote}</div>
+
+      <div class="section-label" style="margin: 4px 0 8px;">Flights</div>
+      ${flightCards}
+
+      <div class="section-label" style="margin: 16px 0 8px;">Rental car</div>
+      <div class="card">
+        <div class="car-name">Alamo midsize SUV</div>
+        <div class="car-sub">Denver (DEN) airport &middot; skip-the-counter</div>
+      </div>
+
+      <div class="section-label" style="margin: 16px 0 8px;">Stays</div>
+      ${stayCards}
+
+      <div class="section-label" style="margin: 16px 0 8px;">Wedding</div>
+      <div class="wedding-card">
+        <div class="wedding-couple">${esc(wedding.couple)}</div>
+        <div class="wedding-addr">${esc(wedding.addr)}</div>
+        <div class="wedding-when">${esc(wedding.when)}</div>
+      </div>
+
+      <div class="section-label" style="margin: 16px 0 8px;">Drive legs</div>
+      <div class="drives">${driveRows}</div>
+    </div>`;
+}
+
+function renderItinerary() {
+  const chips = days.map(day => `
+    <a class="daychip" href="#day-${day.id}">
+      <span class="dshort">${esc(day.short)}</span>
+      <span class="dnum" style="color: ${day.strong};">${esc(day.dnum)}</span>
+    </a>`).join("");
+
+  const dayBlocks = days.map(day => {
+    const items = day.items.map(item => {
+      const zoneSpan = item.hasZone ? ` <span class="z">${esc(item.zone)}</span>` : "";
+      let body;
+      if (item.tbd) {
+        body = `
+          <div class="tbd">
+            <div class="tbd-head">
+              <span class="tbd-badge">TBD</span>
+              <span class="tbd-title">${esc(item.title)}</span>
+            </div>
+            ${item.hasNote ? `<div class="tbd-note">&rarr; ${esc(item.note)}</div>` : ""}
+          </div>`;
+      } else {
+        body = `
+          <div>
+            <div class="it-title">${esc(item.title)}</div>
+            ${item.hasNote ? `<div class="it-note">${esc(item.note)}</div>` : ""}
+            ${item.highlight ? `<span class="it-main">Main event</span>` : ""}
+          </div>`;
+      }
+      return `
+        <div class="it-item">
+          <div class="it-time"><span class="t">${esc(item.time)}</span>${zoneSpan}</div>
+          <div class="it-rail"><div class="line"></div><div class="node"></div></div>
+          <div class="it-body">${body}</div>
+        </div>`;
+    }).join("");
+
+    const overnight = day.hasOvernight ? `
+      <div class="overnight">
+        <span class="lbl">Overnight</span>
+        <span class="val">${esc(day.overnight)}</span>
+      </div>` : "";
+
+    return `
+      <section class="day" id="day-${day.id}" style="--accent: ${day.strong}; --tint: ${day.tint}; --soft: ${day.soft};">
+        <div class="day-head">
+          <div class="day-head-row">
+            <div class="day-dow">${esc(day.dow)}</div>
+            <div class="day-date">${esc(day.date)} &middot; 2026</div>
+          </div>
+          <div class="day-theme">${esc(day.theme)}</div>
+        </div>
+        ${items}
+        ${overnight}
+      </section>`;
+  }).join("");
+
+  const openItems = openBase.map(o => {
+    const checked = !!state.checked[o.id];
+    return `
+      <div class="check-row" data-toggle="${o.id}">
+        <span class="check-box${checked ? ' done' : ''}">${checked ? '&#10003;' : ''}</span>
+        <span class="check-text${checked ? ' done' : ''}">${esc(o.text)}</span>
+        <span class="check-day">${esc(o.day)}</span>
+      </div>`;
+  }).join("");
+  const openDone = openBase.filter(o => state.checked[o.id]).length;
+
+  return `
+    <div>
+      <div class="daychips">${chips}</div>
+      <div class="it-tznote">${zoneNote}</div>
+      ${dayBlocks}
+      <div class="stillbook">
+        <div class="stillbook-head">
+          <span class="stillbook-title">Still to book</span>
+          <span class="stillbook-count">${openDone} / ${openBase.length} done</span>
+        </div>
+        <div class="stillbook-box">${openItems}</div>
+      </div>
+    </div>`;
+}
+
+function renderExpenses() {
+  const is2 = state.mode === 2;
+  const modeLabel = is2 ? "2 people" : "3 people";
+
+  const lineItem = (item, showPer) => `
+    <div class="li">
+      <div class="li-main">
+        <div class="li-name-row">
+          <span class="li-name">${esc(item.name)}</span>
+          ${item.est ? `<span class="badge-est">est.</span>` : ""}
+          ${item.pending ? `<span class="badge-pending">pending</span>` : ""}
+        </div>
+        ${item.hasSub ? `<div class="li-sub">${esc(item.sub)}</div>` : ""}
+      </div>
+      <div class="li-amt-wrap">
+        <div class="li-amt">${esc(item.amount)}</div>
+        ${showPer && item.hasPer ? `<div class="li-per">${esc(item.per)}</div>` : ""}
+      </div>
+    </div>`;
+
+  const sec1 = secThemes[0], sec2 = secThemes[1], sec3 = secThemes[2];
+
+  const grandPP = is2 ? "$1,057.36" : "$891.90";
+  const grandTrip = is2 ? "$2,114.72" : "$2,675.70";
+  const flightPP = "$385.96";
+  const carPP = is2 ? "$448.90" : "$299.27";
+  const foodSharedPP = is2 ? "$47.50" : "$31.67";
+  const foodPP = is2 ? "$222.50" : "$206.67";
+
+  const savings = !is2 ? `
+    <div class="savings">
+      <span class="icon">&#8595;</span>
+      <div>
+        <div class="head">About $165 less per person</div>
+        <div class="sub">Entirely from splitting the rental car, hotels, gas &amp; park fee three ways.</div>
+      </div>
+    </div>` : "";
+
+  return `
+    <div>
+      <div class="exp-toggle-wrap">
+        <div class="seg">
+          <button class="seg-opt${is2 ? ' active' : ''}" data-mode="2">2 People</button>
+          <button class="seg-opt${!is2 ? ' active' : ''}" data-mode="3">3 People</button>
+        </div>
+      </div>
+
+      <div class="grand">
+        <div class="grand-label">Per person &middot; ${modeLabel}</div>
+        <div class="grand-pp">${grandPP}</div>
+        <div class="grand-foot">
+          <span class="lbl">Whole-trip total</span>
+          <span class="val">${grandTrip}</span>
+        </div>
+      </div>
+
+      ${savings}
+
+      <div class="exp-sec" style="--accent: ${sec1.strong}; --tint: ${sec1.tint}; --soft: ${sec1.soft};">
+        <div class="exp-sec-head">
+          <div class="exp-sec-title">Flights</div>
+          <span class="exp-sec-tag">Each pays own</span>
+        </div>
+        ${flightItems.map(i => lineItem(i, true)).join("")}
+        <div class="exp-pp">
+          <span class="lbl">Per person &middot; ${modeLabel}</span>
+          <span class="val">${flightPP}</span>
+        </div>
+        <div class="exp-foot-note">Same whether 2 or 3. Third traveler's airfare assumed equal; may differ once booked.</div>
+      </div>
+
+      <div class="exp-sec" style="--accent: ${sec2.strong}; --tint: ${sec2.tint}; --soft: ${sec2.soft};">
+        <div class="exp-sec-head">
+          <div class="exp-sec-title">Rental Car &amp; Hotels</div>
+          <span class="exp-sec-tag">Shared</span>
+        </div>
+        ${carItems.map(i => lineItem(i, false)).join("")}
+        <div class="exp-subtotal">
+          <span class="lbl">Shared section total</span>
+          <span class="val">$897.80</span>
+        </div>
+        <div class="exp-pp-bordered">
+          <span class="lbl">Per person &middot; ${modeLabel}</span>
+          <span class="val">${carPP}</span>
+        </div>
+      </div>
+
+      <div class="exp-sec" style="--accent: ${sec3.strong}; --tint: ${sec3.tint}; --soft: ${sec3.soft};">
+        <div class="exp-sec-head">
+          <div class="exp-sec-title">Food &amp; Etc.</div>
+          <span class="exp-sec-tag">Mixed</span>
+        </div>
+        ${foodItems.map(i => lineItem(i, true)).join("")}
+        <div class="exp-subtotal">
+          <span class="lbl">Shared portion ($95.00) split ${modeLabel}</span>
+          <span class="val">${foodSharedPP} each</span>
+        </div>
+        <div class="exp-pp-bordered">
+          <span class="lbl">Per person &middot; ${modeLabel}</span>
+          <span class="val">${foodPP}</span>
+        </div>
+      </div>
+
+      <div class="exp-legend">
+        <div class="txt"><span class="badge-est">est.</span> marks estimated amounts &middot; all figures in USD</div>
+      </div>
+    </div>`;
+}
+
+const header = `
+  <div class="hd">
+    <div class="hd-kicker">Jul 30 &ndash; Aug 2, 2026 &middot; Wyoming</div>
+    <h1 class="hd-title">Wyoming Wedding Trip</h1>
+    <div class="travelers">
+      <span class="pill"><span class="dot" style="background: oklch(0.5 0.06 245);"></span>Niki</span>
+      <span class="pill"><span class="dot" style="background: oklch(0.5 0.08 150);"></span>Calah</span>
+      <span class="pill-pending">Ashley<span class="tag">PENDING</span></span>
+    </div>
+  </div>
+  <svg class="ridge" viewBox="0 0 480 44" preserveAspectRatio="none">
+    <polygon points="0,44 100,15 200,44" fill="oklch(0.87 0.018 245)"></polygon>
+    <polygon points="290,44 400,19 480,44" fill="oklch(0.87 0.018 245)"></polygon>
+    <polygon points="140,44 270,7 400,44" fill="oklch(0.81 0.03 245)"></polygon>
+  </svg>`;
+
+const footer = `
+  <div class="footer">
+    <div class="line1">Niki &amp; Calah &middot; Wyoming, summer 2026</div>
+    <div class="line2">Times in MT unless marked CT</div>
+  </div>`;
+
+function renderBody() {
+  if (state.tab === "bookings") return renderBookings();
+  if (state.tab === "expenses") return renderExpenses();
+  return renderItinerary();
+}
+
+function render() {
+  const app = document.getElementById("app");
+  app.innerHTML = header + renderTabbar() + renderBody() + footer;
+}
+
+/* ----------------------------------------------------------------------
+   Events (delegated)
+   ---------------------------------------------------------------------- */
+document.addEventListener("click", (e) => {
+  const tabBtn = e.target.closest("[data-tab]");
+  if (tabBtn) {
+    const t = tabBtn.getAttribute("data-tab");
+    if (t !== state.tab) {
+      state.tab = t;
+      window.scrollTo(0, 0);
+      render();
+    }
+    return;
+  }
+
+  const modeBtn = e.target.closest("[data-mode]");
+  if (modeBtn) {
+    const m = parseInt(modeBtn.getAttribute("data-mode"), 10);
+    if (m !== state.mode) {
+      state.mode = m;
+      render();
+    }
+    return;
+  }
+
+  const toggleRow = e.target.closest("[data-toggle]");
+  if (toggleRow) {
+    const id = toggleRow.getAttribute("data-toggle");
+    state.checked = { ...state.checked, [id]: !state.checked[id] };
+    try { localStorage.setItem("wywt-checked", JSON.stringify(state.checked)); } catch (e) {}
+    render();
+    return;
+  }
+});
+
+render();
+</script>
+</body>
+</html>
